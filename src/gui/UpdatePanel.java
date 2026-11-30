@@ -355,22 +355,21 @@ public class UpdatePanel extends javax.swing.JFrame {
         String s2 = jTextField4.getText().trim();
 
         int depIndex = jComboBox1.getSelectedIndex();
-        if (depIndex < 0) {
-            showError("Please select a department.");
-            return;
-        }
+
         Department dep = departmentManager.getAllDepartments().get(depIndex);
         EmployeeType type = "Full-Time".equals(jComboBox2.getSelectedItem()) ? EmployeeType.FULL_TIME
                 : EmployeeType.PART_TIME;
         boolean typeChanged = type != original.getType();
 
-        if (!Validator.isNotEmpty(position))
+        if (!Validator.isValidPosition(position)) {
             position = original.getPosition();
+            showError("Invalid position. Reverting to original position.");
+        }
 
         double a, b;
         if (typeChanged) {
-            if (!Validator.isNotEmpty(s1) || !Validator.isNotEmpty(s2)) {
-                showError("You changed the employee type, so please enter both salary values.");
+            if (!Validator.isValidBasicSalary(s1) || !Validator.isValidBonus(s2)) {
+                showError("You changed the employee type, so please enter valid salary values.");
                 return;
             }
             a = 0;
@@ -410,8 +409,14 @@ public class UpdatePanel extends javax.swing.JFrame {
             showError(error);
             return;
         }
+        if(original.getType() == type  && original.getPosition().equals(position)&& original.getDepartment().equals(dep) && a == (original.getType() == EmployeeType.FULL_TIME ? ((FullTimeEmployee) original).getBasicSalary() : ((PartTimeEmployee) original).getHourlyRate()) && b == (original.getType() == EmployeeType.FULL_TIME ? ((FullTimeEmployee) original).getBonus() : ((PartTimeEmployee) original).getHoursWorked())) {
+            JOptionPane.showMessageDialog(this, "No changes were made.");
 
-        JOptionPane.showMessageDialog(this, "Employee updated successfully!");
+        }
+        else {
+            JOptionPane.showMessageDialog(this, "Employee updated successfully!");
+        }
+
         if (onUpdated != null) {
             onUpdated.run();
         }
