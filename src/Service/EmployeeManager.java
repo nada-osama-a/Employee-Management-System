@@ -140,7 +140,7 @@ public class EmployeeManager {
             if (employees.get(i).getId() == id) {
                 Employee removed = employees.remove(i);
                 if (!saveToFile()) {
-                    employees.add(i, removed); // roll back
+                    employees.add(i, removed); 
                     return false;
                 }
                 return true;
@@ -149,6 +149,7 @@ public class EmployeeManager {
         return false;
     }
 
+    
     public ArrayList<Employee> getAllEmployees() {
         return new ArrayList<>(employees);
     }

@@ -26,22 +26,21 @@ public class Validator {
 
         try {
             int number = Integer.parseInt(age.trim());
-            return number > 0;
+            return number >= 20 && number <= 65;
         } catch (NumberFormatException e) {
             return false;
         }
     }
-
     public static boolean isValidName(String name) {
         return isNotEmpty(name) && name.trim().matches("^[\\p{L} ]+$");
     }
     
     public static boolean isValidDepartment(String department) {
-        return isNotEmpty(department);
+        return isNotEmpty(department)&& department.trim().matches("^[\\p{L} ]+$");
     }
 
     public static boolean isValidPosition(String position) {
-        return isNotEmpty(position);
+        return isNotEmpty(position) && position.trim().matches("^[\\p{L} ]+$");
     }
 
     public static boolean isValidBasicSalary(String salary) {
